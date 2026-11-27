@@ -1,0 +1,103 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Supply Requests | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">Farmer workspace</div>
+    <h1>My Supply Requests</h1>
+    <p>Track your agricultural supply orders and request status.</p>
+
+    <div class="actions">
+        <a href="{% url 'supply_list' %}" class="btn btn-light">
+            Browse Supplies
+        </a>
+    </div>
+</section>
+
+<div class="grid">
+
+    {% for item in requests %}
+
+    <div class="card">
+
+        <h3>{{ item.product.name }}</h3>
+
+        <p>
+            <strong>Category:</strong>
+            {{ item.product.get_category_display }}
+        </p>
+
+        <p>
+            <strong>Quantity:</strong>
+            {{ item.quantity }} {{ item.product.unit }}
+        </p>
+
+        <p>
+            <strong>Price per unit:</strong>
+            ₹{{ item.product.price }}
+        </p>
+
+        <p>
+            <strong>Supplier:</strong>
+            {{ item.product.supplier.username }}
+        </p>
+
+        <p>
+            <strong>Customer:</strong>
+            {{ item.customer_name }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ item.phone }}
+        </p>
+
+        <p>
+            <strong>Delivery Address:</strong>
+            {{ item.delivery_address }}
+        </p>
+
+        {% if item.message %}
+        <p>
+            <strong>Message:</strong>
+            {{ item.message }}
+        </p>
+        {% endif %}
+
+        <p>
+            <strong>Requested On:</strong>
+            {{ item.created_at|date:"d M Y, h:i A" }}
+        </p>
+
+        <hr>
+
+        <p><strong>Request Status:</strong></p>
+
+        {% if item.status == 'pending' %}
+            <span class="badge">Pending</span>
+        {% elif item.status == 'accepted' %}
+            <span class="badge">Accepted</span>
+        {% elif item.status == 'rejected' %}
+            <span class="badge">Rejected</span>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="card empty">
+        <h3>No supply requests yet.</h3>
+        <p>Browse agricultural supplies and send your first request.</p>
+        <a href="{% url 'supply_list' %}" class="btn btn-primary">
+            Browse Supplies
+        </a>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,266 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Incoming requests | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<style>
+    .requests-hero {
+        margin-bottom: 30px;
+    }
+
+    .requests-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+        margin-bottom: 45px;
+    }
+
+    .request-card {
+        background: #ffffff;
+        border: 1px solid #e3ebe3;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(24, 59, 43, 0.06);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .request-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(24, 59, 43, 0.10);
+    }
+
+    .request-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .request-id {
+        color: #829087;
+        font-size: 12px;
+    }
+
+    .request-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #edf5eb;
+        border-radius: 13px;
+        font-size: 25px;
+        margin: 20px 0 12px;
+    }
+
+    .request-card h3 {
+        color: #183b2b;
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .request-detail {
+        padding: 11px 13px;
+        background: #f6f8f4;
+        border-radius: 9px;
+        margin-bottom: 10px;
+        color: #526258;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .request-detail strong {
+        color: #294b38;
+    }
+
+    .request-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .request-actions form {
+        flex: 1;
+    }
+
+    .request-actions form button {
+        width: 100%;
+    }
+
+    .request-actions .btn {
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .message-link {
+        display: block;
+        margin-top: 14px;
+        text-align: center;
+    }
+
+    .processed-note {
+        color: #718078;
+        background: #f5f7f2;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        margin-top: 15px;
+    }
+
+    .empty-request {
+        max-width: 550px;
+        margin: 20px auto 45px;
+        text-align: center;
+        padding: 40px 25px;
+        background: #ffffff;
+        border: 1px solid #e3ebe3;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(24, 59, 43, 0.06);
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .empty-request h3 {
+        color: #183b2b;
+        margin-bottom: 10px;
+    }
+
+    .empty-request p {
+        color: #718078;
+        margin-bottom: 22px;
+    }
+
+    @media(max-width: 600px) {
+        .request-card {
+            padding: 20px;
+        }
+
+        .request-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<section class="hero requests-hero">
+
+    <div class="eyebrow">Farmer workspace · Orders</div>
+
+    <h1>Incoming purchase requests.</h1>
+
+    <p>
+        Review buyer requests, confirm quantities and keep your business moving.
+    </p>
+
+</section>
+
+<div class="requests-grid">
+
+    {% for order in orders %}
+
+    <article class="request-card">
+
+        <div class="request-top">
+
+            <span class="pill">
+                {{ order.get_status_display }}
+            </span>
+
+            <span class="request-id">
+                Request #{{ order.id }}
+            </span>
+
+        </div>
+
+        <div class="request-icon">📦</div>
+
+        <h3>{{ order.product.name }}</h3>
+
+        <div class="request-detail">
+            <strong>Buyer:</strong>
+            {{ order.buyer.username }}
+        </div>
+
+        <div class="request-detail">
+            <strong>Requested quantity:</strong>
+            {{ order.quantity }}
+        </div>
+
+        <div class="request-detail">
+            <strong>Message:</strong>
+            {{ order.message|default:'No message provided' }}
+        </div>
+
+        {% if order.status == 'pending' %}
+
+        <div class="request-actions">
+
+            <form method="post"
+                  action="{% url 'update_order_status' order.id 'accepted' %}">
+
+                {% csrf_token %}
+
+                <button class="btn" type="submit">
+                    ✓ Accept
+                </button>
+
+            </form>
+
+            <form method="post"
+                  action="{% url 'update_order_status' order.id 'rejected' %}">
+
+                {% csrf_token %}
+
+                <button class="btn btn-danger" type="submit">
+                    ✕ Decline
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="processed-note">
+            This request has been processed.
+        </div>
+
+        {% endif %}
+
+        <a class="btn btn-outline message-link"
+           href="{% url 'conversation' order.id %}">
+            Message buyer →
+        </a>
+
+    </article>
+
+    {% empty %}
+
+    <div class="empty-request">
+
+        <div class="empty-icon">🌱</div>
+
+        <h3>No purchase requests yet</h3>
+
+        <p>
+            When a buyer requests one of your products,
+            the details will appear here.
+        </p>
+
+        <a class="btn" href="{% url 'my_products' %}">
+            Manage my products
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

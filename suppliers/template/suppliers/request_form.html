@@ -1,0 +1,117 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Request Supply | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">Farmer marketplace</div>
+    <h1>Request Agricultural Supplies</h1>
+    <p>Submit your requirements directly to the supplier.</p>
+</section>
+
+<div class="supply-request-container">
+
+    <div class="card supply-product-summary">
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <div class="feature-icon">🌱</div>
+        {% endif %}
+
+        <span class="pill">{{ product.get_category_display }}</span>
+
+        <h2>{{ product.name }}</h2>
+
+        <p>{{ product.description }}</p>
+
+        <h3>₹{{ product.price }} / {{ product.unit }}</h3>
+
+        <p class="muted">
+            Supplier: {{ product.supplier.username }}
+        </p>
+
+        <p class="muted">
+            Available stock: {{ product.stock }} {{ product.unit }}
+        </p>
+
+    </div>
+
+
+    <div class="card supply-request-form">
+
+        <h2>Request Details</h2>
+
+        <p class="muted">
+            Enter your contact and delivery information.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.quantity.id_for_label }}">
+                    Required Quantity
+                </label>
+                {{ form.quantity }}
+                {{ form.quantity.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.customer_name.id_for_label }}">
+                    Customer Name
+                </label>
+                {{ form.customer_name }}
+                {{ form.customer_name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">
+                    Phone Number
+                </label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.delivery_address.id_for_label }}">
+                    Complete Delivery Address
+                </label>
+                {{ form.delivery_address }}
+                {{ form.delivery_address.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.message.id_for_label }}">
+                    Additional Message
+                </label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn">
+                    Submit Supply Request
+                </button>
+
+                <a href="{% url 'supply_list' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,326 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Join FarmerConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/farmerconnect.css' %}">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+
+<body class="register-page">
+
+<div class="register-wrapper">
+
+    <header class="register-header">
+        <a href="/" class="brand">
+            <span class="brand-icon">🌱</span>
+            <span>Farmer<span class="brand-highlight">Connect</span></span>
+        </a>
+        <span class="header-tag">GROW • CONNECT • PROSPER</span>
+    </header>
+
+    <main class="register-card">
+
+        <div class="welcome-section">
+            <span class="welcome-label">JOIN OUR AGRICULTURAL COMMUNITY</span>
+            <h1>Let's grow <span>together.</span></h1>
+            <p>Create your account and discover a smarter way to connect with agriculture.</p>
+        </div>
+
+        <form method="POST" id="registrationForm">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error-box">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <section class="role-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>How will you use FarmerConnect?</h2>
+                        <p>Select your account type.</p>
+                    </div>
+                    <span class="step-number">01 / 02</span>
+                </div>
+
+                <div class="role-grid">
+
+                    <button type="button" class="role-card" data-role="farmer">
+                        <span class="role-icon">🌾</span>
+                        <span class="role-name">Farmer</span>
+                        <span class="role-description">Sell crops and connect with buyers.</span>
+                        <span class="role-check">✓</span>
+                    </button>
+
+                    <button type="button" class="role-card" data-role="industry">
+                        <span class="role-icon">🏭</span>
+                        <span class="role-name">Industry Owner</span>
+                        <span class="role-description">Purchase agricultural products.</span>
+                        <span class="role-check">✓</span>
+                    </button>
+
+                    <button type="button" class="role-card" data-role="supplier">
+                        <span class="role-icon">🚜</span>
+                        <span class="role-name">Agricultural Supplier</span>
+                        <span class="role-description">Supply tools and farm essentials.</span>
+                        <span class="role-check">✓</span>
+                    </button>
+
+                </div>
+
+                <div class="hidden-role-field">
+                    {{ form.role }}
+                </div>
+                {% if form.role.errors %}
+                    <div class="field-error">{{ form.role.errors }}</div>
+                {% endif %}
+            </section>
+
+            <section class="account-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Account information</h2>
+                        <p>Your login credentials.</p>
+                    </div>
+                    <span class="step-number">02 / 02</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Username</label>
+                        {{ form.username }}
+                        <span class="field-error">{{ form.username.errors }}</span>
+                    </div>
+
+                    <div class="field">
+                        <label>Email address</label>
+                        {{ form.email }}
+                        <span class="field-error">{{ form.email.errors }}</span>
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <div class="password-wrap">
+                            {{ form.password }}
+                            <button type="button" class="password-toggle" data-target="id_password">Show</button>
+                        </div>
+                        <span class="field-error">{{ form.password.errors }}</span>
+                    </div>
+
+                    <div class="field">
+                        <label>Confirm password</label>
+                        <div class="password-wrap">
+                            {{ form.confirm_password }}
+                            <button type="button" class="password-toggle" data-target="id_confirm_password">Show</button>
+                        </div>
+                        <span class="field-error">{{ form.confirm_password.errors }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="details-section" id="farmerFields">
+                <div class="section-heading">
+                    <div>
+                        <h2>🌾 Farmer details</h2>
+                        <p>Tell buyers about your farm.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Farm name</label>
+                        {{ form.farm_name }}
+                        <span class="field-error">{{ form.farm_name.errors }}</span>
+                    </div>
+
+                    <div class="field">
+                        <label>Crops grown</label>
+                        {{ form.crops_grown }}
+                        <span class="field-error">{{ form.crops_grown.errors }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="details-section" id="industryFields">
+                <div class="section-heading">
+                    <div>
+                        <h2>🏭 Industry details</h2>
+                        <p>Tell farmers about your business.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Company name</label>
+                        {{ form.organization_name }}
+                        <span class="field-error">{{ form.organization_name.errors }}</span>
+                    </div>
+
+                    <div class="field">
+                        <label>Industry type</label>
+                        {{ form.industry_type }}
+                        <span class="field-error">{{ form.industry_type.errors }}</span>
+                    </div>
+
+                    <div class="field full-width">
+                        <label>Purchasing requirements</label>
+                        {{ form.purchasing_requirements }}
+                        <span class="field-error">{{ form.purchasing_requirements.errors }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="details-section" id="supplierFields">
+                <div class="section-heading">
+                    <div>
+                        <h2>🚜 Supplier details</h2>
+                        <p>Show farmers what you supply.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Business name</label>
+                        {{ form.organization_name }}
+                    </div>
+
+                    <div class="field">
+                        <label>Supplier category</label>
+                        {{ form.supplier_category }}
+                        <span class="field-error">{{ form.supplier_category.errors }}</span>
+                    </div>
+
+                    <div class="field full-width">
+                        <label>Products supplied</label>
+                        {{ form.products_supplied }}
+                        <span class="field-error">{{ form.products_supplied.errors }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="common-section" id="commonFields">
+                <div class="section-heading">
+                    <div>
+                        <h2>Contact and location</h2>
+                        <p>Help other members connect with you.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Phone number</label>
+                        {{ form.phone }}
+                        <span class="field-error">{{ form.phone.errors }}</span>
+                    </div>
+
+                    <div class="field">
+                        <label>City / Location</label>
+                        {{ form.location }}
+                        <span class="field-error">{{ form.location.errors }}</span>
+                    </div>
+
+                    <div class="field full-width">
+                        <label>Full address</label>
+                        {{ form.address }}
+                        <span class="field-error">{{ form.address.errors }}</span>
+                    </div>
+
+                    <div class="field full-width">
+                        <label>About you (optional)</label>
+                        {{ form.description }}
+                    </div>
+                </div>
+            </section>
+
+            <button type="submit" class="submit-button">
+                Create my account <span>→</span>
+            </button>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </p>
+
+        </form>
+    </main>
+
+    <footer class="register-footer">
+        © 2026 FarmerConnect · Empowering agriculture through connection.
+    </footer>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const roleInput = document.getElementById("id_role");
+    const roleCards = document.querySelectorAll(".role-card");
+
+    const sections = {
+        farmer: document.getElementById("farmerFields"),
+        industry: document.getElementById("industryFields"),
+        supplier: document.getElementById("supplierFields")
+    };
+
+    function selectRole(role) {
+        roleInput.value = role;
+
+        roleCards.forEach(card => {
+            card.classList.toggle(
+                "selected",
+                card.dataset.role === role
+            );
+        });
+
+        Object.entries(sections).forEach(([name, section]) => {
+            const active = name === role;
+            section.classList.toggle("visible", active);
+
+            section.querySelectorAll("input, textarea, select").forEach(field => {
+                field.disabled = !active;
+            });
+        });
+
+        document.getElementById("commonFields").classList.add("visible");
+    }
+
+    roleCards.forEach(card => {
+        card.addEventListener("click", function () {
+            selectRole(this.dataset.role);
+        });
+    });
+
+    if (roleInput.value) {
+        selectRole(roleInput.value);
+    } else {
+        selectRole("farmer");
+    }
+
+    document.querySelectorAll(".password-toggle").forEach(button => {
+        button.addEventListener("click", function () {
+            const field = document.getElementById(this.dataset.target);
+
+            if (field.type === "password") {
+                field.type = "text";
+                this.textContent = "Hide";
+            } else {
+                field.type = "password";
+                this.textContent = "Show";
+            }
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>

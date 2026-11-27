@@ -1,0 +1,196 @@
+
+# Bengali translations for FarmerConnect.
+msgid ""
+msgstr ""
+"Project-Id-Version: FarmerConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 14:29+0530\n"
+"PO-Revision-Date: 2026-11-27 14:30+0530\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\template\accounts\farmer_profile.html:5
+msgid "Farmer Dashboard"
+msgstr "কৃষক ড্যাশবোর্ড"
+
+#: .\accounts\template\accounts\farmer_profile.html:12
+msgid "Farmer workspace"
+msgstr "কৃষকের কর্মক্ষেত্র"
+
+#: .\accounts\template\accounts\farmer_profile.html:16
+msgid "Welcome"
+msgstr "স্বাগতম"
+
+#: .\accounts\template\accounts\farmer_profile.html:20
+msgid "Bring your harvest to market, manage listings and respond to buyers."
+msgstr "আপনার ফসল বাজারে আনুন, পণ্যের তালিকা পরিচালনা করুন এবং ক্রেতাদের উত্তর দিন।"
+
+#: .\accounts\template\accounts\farmer_profile.html:24
+msgid "Farmer"
+msgstr "কৃষক"
+
+#: .\accounts\template\accounts\farmer_profile.html:34
+msgid "My produce"
+msgstr "আমার কৃষিপণ্য"
+
+#: .\accounts\template\accounts\farmer_profile.html:37
+msgid "Add products, update prices and manage your available stock."
+msgstr "পণ্য যোগ করুন, দাম আপডেট করুন এবং উপলব্ধ মজুত পরিচালনা করুন।"
+
+#: .\accounts\template\accounts\farmer_profile.html:41
+msgid "Manage products"
+msgstr "পণ্য পরিচালনা করুন"
+
+#: .\accounts\template\accounts\farmer_profile.html:48
+msgid "Buyer requests"
+msgstr "ক্রেতাদের অনুরোধ"
+
+#: .\accounts\template\accounts\farmer_profile.html:51
+msgid "Review incoming purchase requests and accept or reject them."
+msgstr "আসা ক্রয় অনুরোধগুলি পর্যালোচনা করুন এবং গ্রহণ বা প্রত্যাখ্যান করুন।"
+
+#: .\accounts\template\accounts\farmer_profile.html:55
+msgid "View requests"
+msgstr "অনুরোধ দেখুন"
+
+#: .\accounts\template\accounts\farmer_profile.html:62
+#: .\accounts\template\accounts\industry_profile.html:62
+#: .\template\base.html:77
+msgid "Messages"
+msgstr "বার্তা"
+
+#: .\accounts\template\accounts\farmer_profile.html:65
+msgid "Talk directly with buyers about your orders."
+msgstr "আপনার অর্ডার সম্পর্কে ক্রেতাদের সঙ্গে সরাসরি কথা বলুন।"
+
+#: .\accounts\template\accounts\farmer_profile.html:69
+#: .\accounts\template\accounts\industry_profile.html:69
+msgid "Open messages"
+msgstr "বার্তা খুলুন"
+
+#: .\accounts\template\accounts\farmer_profile.html:76
+msgid "Weather and crop help"
+msgstr "আবহাওয়া ও ফসলের সহায়তা"
+
+#: .\accounts\template\accounts\farmer_profile.html:79
+msgid "Check the forecast and explore general crop-care guidance."
+msgstr "আবহাওয়ার পূর্বাভাস দেখুন এবং ফসলের যত্ন সম্পর্কে সাধারণ নির্দেশনা জানুন।"
+
+#: .\accounts\template\accounts\farmer_profile.html:85 .\template\base.html:69
+msgid "Weather"
+msgstr "আবহাওয়া"
+
+#: .\accounts\template\accounts\farmer_profile.html:89 .\template\base.html:65
+msgid "Crop assistant"
+msgstr "ফসল সহায়ক"
+
+#: .\accounts\template\accounts\industry_profile.html:5
+msgid "Industry Buyer Dashboard"
+msgstr "শিল্প ক্রেতা ড্যাশবোর্ড"
+
+#: .\accounts\template\accounts\industry_profile.html:12
+msgid "Industry buyer workspace"
+msgstr "শিল্প ক্রেতার কর্মক্ষেত্র"
+
+#: .\accounts\template\accounts\industry_profile.html:16
+msgid "Source directly from farmers."
+msgstr "কৃষকদের কাছ থেকে সরাসরি পণ্য সংগ্রহ করুন।"
+
+#: .\accounts\template\accounts\industry_profile.html:20
+msgid ""
+"Discover fresh produce, send purchase requests and coordinate directly with "
+"growers."
+msgstr ""
+"তাজা কৃষিপণ্য খুঁজুন, ক্রয়ের অনুরোধ পাঠান এবং কৃষকদের সঙ্গে সরাসরি "
+"যোগাযোগ রাখুন।"
+
+#: .\accounts\template\accounts\industry_profile.html:24
+msgid "Industry Buyer"
+msgstr "শিল্প ক্রেতা"
+
+#: .\accounts\template\accounts\industry_profile.html:34
+msgid "Farmer marketplace"
+msgstr "কৃষক বাজার"
+
+#: .\accounts\template\accounts\industry_profile.html:37
+msgid "Explore produce listings and find farmers by product and location."
+msgstr "পণ্যের তালিকা দেখুন এবং পণ্য ও অবস্থান অনুযায়ী কৃষকদের খুঁজুন।"
+
+#: .\accounts\template\accounts\industry_profile.html:41
+msgid "Browse produce"
+msgstr "কৃষিপণ্য দেখুন"
+
+#: .\accounts\template\accounts\industry_profile.html:48
+msgid "My orders"
+msgstr "আমার অর্ডার"
+
+#: .\accounts\template\accounts\industry_profile.html:51
+msgid "Track requests and pay after the farmer accepts."
+msgstr "অনুরোধের অবস্থা দেখুন এবং কৃষক গ্রহণ করার পরে অর্থ প্রদান করুন।"
+
+#: .\accounts\template\accounts\industry_profile.html:55
+msgid "Track orders"
+msgstr "অর্ডার ট্র্যাক করুন"
+
+#: .\accounts\template\accounts\industry_profile.html:65
+msgid "Discuss quantity, delivery and availability with farmers."
+msgstr "কৃষকদের সঙ্গে পরিমাণ, ডেলিভারি এবং প্রাপ্যতা নিয়ে আলোচনা করুন।"
+
+#: .\accounts\template\accounts\industry_profile.html:76
+msgid "Agricultural supplies"
+msgstr "কৃষি সরঞ্জাম ও উপকরণ"
+
+#: .\accounts\template\accounts\industry_profile.html:79
+msgid "Explore inputs and equipment listed by suppliers."
+msgstr "সরবরাহকারীদের তালিকাভুক্ত কৃষি উপকরণ ও সরঞ্জাম দেখুন।"
+
+#: .\accounts\template\accounts\industry_profile.html:83
+msgid "Browse supplies"
+msgstr "কৃষি উপকরণ দেখুন"
+
+#: .\template\base.html:57
+msgid "Marketplace"
+msgstr "বাজার"
+
+#: .\template\base.html:61
+msgid "Agri supplies"
+msgstr "কৃষি উপকরণ"
+
+#: .\template\base.html:73
+msgid "Orders"
+msgstr "অর্ডার"
+
+#: .\template\base.html:81
+msgid "Alerts"
+msgstr "সতর্কবার্তা"
+
+#: .\template\base.html:86
+msgid "My profile"
+msgstr "আমার প্রোফাইল"
+
+#: .\template\base.html:103
+msgid "Choose language"
+msgstr "ভাষা নির্বাচন করুন"
+
+#: .\template\base.html:168
+msgid "Log out"
+msgstr "লগ আউট"
+
+#: .\template\base.html:176
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+#: .\template\base.html:220
+msgid "Building a stronger agricultural community, one connection at a time."
+msgstr "প্রতিটি সংযোগের মাধ্যমে একটি শক্তিশালী কৃষি সম্প্রদায় গড়ে তুলি।"
+
+#: .\template\base.html:227
+msgid "A better journey from farm to market."
+msgstr "খামার থেকে বাজার পর্যন্ত আরও ভালো যাত্রা।"
+
+#: .\template\base.html:232
+msgid "Use agricultural inputs responsibly and follow local expert guidance."
+msgstr "কৃষি উপকরণ দায়িত্বের সঙ্গে ব্যবহার করুন এবং স্থানীয় বিশেষজ্ঞদের পরামর্শ অনুসরণ করুন।"

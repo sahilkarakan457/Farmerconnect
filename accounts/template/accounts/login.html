@@ -1,0 +1,144 @@
+{% load static socialaccount %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d2b">
+
+    <title>Sign in | FarmerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+    <div class="auth-layout">
+
+        <aside class="auth-visual">
+
+            <a class="auth-brand" href="/">🌱 FarmerConnect</a>
+
+            <div class="visual-copy">
+
+                <span class="visual-tag">GROW • CONNECT • PROSPER</span>
+
+                <h1>Better harvests begin with better connections.</h1>
+
+                <p>
+                    One trusted space for farmers, buyers and agricultural suppliers.
+                </p>
+
+                <ul>
+                    <li>✓ Direct farm-to-business marketplace</li>
+                    <li>✓ Orders, messaging and supplier discovery</li>
+                    <li>✓ Crop guidance and local weather tools</li>
+                </ul>
+
+            </div>
+
+            <small>Built for India's agricultural community</small>
+
+        </aside>
+
+        <main class="auth-main">
+
+            <section class="auth-card">
+
+                <span class="eyebrow">WELCOME BACK</span>
+
+                <h2>Sign in to your account</h2>
+
+                <p class="subcopy">
+                    Continue to your FarmerConnect workspace.
+                </p>
+
+                {% if form.errors %}
+                    <div class="auth-error">
+                        Your username or password was not recognised. Please try again.
+                    </div>
+                {% endif %}
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="auth-error">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+              <div class="social-stack">
+
+    <a class="social-button google" href="{% provider_login_url 'google' process='login' %}">
+        <b>G</b>
+        Continue with Google
+    </a>
+
+    <a class="social-button facebook" href="{% provider_login_url 'facebook' process='login' %}">
+        <b>f</b>
+        Continue with Facebook
+    </a>
+
+</div>
+                <div class="or-divider">
+                    <span>or sign in with email</span>
+                </div>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <div class="form-group">
+
+                        <label for="id_username">Username</label>
+
+                        <input
+                            id="id_username"
+                            name="username"
+                            type="text"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="id_password">Password</label>
+
+                        <input
+                            id="id_password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="auth-options">
+                        <a href="{% url 'password_reset' %}">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button class="auth-submit" type="submit">
+                        Sign in
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    New to FarmerConnect?
+                    <a href="{% url 'register' %}">Create an account</a>
+                </p>
+
+     </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

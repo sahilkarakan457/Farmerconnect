@@ -1,0 +1,82 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Supply Listings | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">Supplier workspace</div>
+
+    <h1>Manage your listings</h1>
+
+    <p>Keep your products, prices and stock up to date.</p>
+
+    <div class="actions">
+        <a class="btn btn-light" href="{% url 'add_supply' %}">
+            ＋ Add a supply
+        </a>
+
+        <a class="btn btn-light" href="{% url 'incoming_supply_requests' %}">
+            Incoming Requests
+        </a>
+    </div>
+</section>
+
+<div class="grid">
+
+    {% for item in items %}
+
+    <div class="card">
+
+        <h3>{{ item.name }}</h3>
+
+        <p>
+            {{ item.get_category_display }}
+            · ₹{{ item.price }} / {{ item.unit }}
+        </p>
+
+        <p class="muted">
+            Stock {{ item.stock }}
+            ·
+            {% if item.is_available %}
+                Available
+            {% else %}
+                Hidden
+            {% endif %}
+        </p>
+
+        <div class="actions">
+
+            <a class="btn btn-outline"
+               href="{% url 'edit_supply' item.pk %}">
+                Edit listing
+            </a>
+
+            <form method="post"
+                  action="{% url 'delete_supply' item.pk %}"
+                  onsubmit="return confirm('Delete this supply listing?')">
+
+                {% csrf_token %}
+
+                <button class="btn btn-danger" type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="card empty">
+        You have not listed any supplies yet.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

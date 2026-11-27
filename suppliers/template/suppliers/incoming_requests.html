@@ -1,0 +1,112 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Incoming Requests | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">Supplier workspace</div>
+    <h1>Incoming Supply Requests</h1>
+    <p>Review requests received from farmers.</p>
+
+    <div class="actions">
+        <a href="{% url 'my_supplies' %}" class="btn btn-light">
+            My Listings
+        </a>
+    </div>
+</section>
+
+<div class="incoming-requests-container">
+
+    {% for request in requests %}
+
+    <article class="card incoming-request-card">
+
+        <div class="incoming-request-heading">
+            <div>
+                <h3>{{ request.product.name }}</h3>
+                <p class="muted">
+                    Requested by {{ request.farmer.username }}
+                </p>
+            </div>
+
+            <span class="request-status status-{{ request.status }}">
+                {{ request.get_status_display }}
+            </span>
+        </div>
+
+        <div class="incoming-request-details">
+
+            <p><strong>Quantity:</strong>
+                {{ request.quantity }} {{ request.product.unit }}
+            </p>
+
+            <p><strong>Price per unit:</strong>
+                ₹{{ request.product.price }}
+            </p>
+
+            <p><strong>Customer name:</strong>
+                {{ request.customer_name }}
+            </p>
+
+            <p><strong>Phone:</strong>
+                {{ request.phone }}
+            </p>
+
+            <p><strong>Delivery address:</strong>
+                {{ request.delivery_address }}
+            </p>
+
+            <p><strong>Request date:</strong>
+                {{ request.created_at|date:"d M Y, h:i A" }}
+            </p>
+
+            {% if request.message %}
+            <p><strong>Farmer's message:</strong>
+                {{ request.message }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% if request.status == 'pending' %}
+
+        <div class="incoming-request-actions">
+
+            <form method="POST"
+                  action="{% url 'update_supply_request_status' request.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="accept">
+                <button type="submit" class="btn accept-request-btn">
+                    Accept Request
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{% url 'update_supply_request_status' request.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="btn reject-request-btn">
+                    Reject Request
+                </button>
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </article>
+
+    {% empty %}
+
+    <div class="card empty">
+        <h3>No incoming requests</h3>
+        <p>Farmer requests will appear here when they request your supplies.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

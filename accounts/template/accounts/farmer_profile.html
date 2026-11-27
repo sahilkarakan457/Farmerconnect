@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Farmer Dashboard" %}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="eyebrow">
+        {% trans "Farmer workspace" %}
+    </div>
+
+    <h1>
+        {% trans "Welcome" %}, {{ request.user.username }}.
+    </h1>
+
+    <p>
+        {% trans "Bring your harvest to market, manage listings and respond to buyers." %}
+    </p>
+
+    <span class="pill">
+        {% trans "Farmer" %}
+    </span>
+
+</section>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="feature-icon">🌾</div>
+
+        <h3>{% trans "My produce" %}</h3>
+
+        <p>
+            {% trans "Add products, update prices and manage your available stock." %}
+        </p>
+
+        <a class="btn" href="{% url 'my_products' %}">
+            {% trans "Manage products" %}
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">📦</div>
+
+        <h3>{% trans "Buyer requests" %}</h3>
+
+        <p>
+            {% trans "Review incoming purchase requests and accept or reject them." %}
+        </p>
+
+        <a class="btn" href="{% url 'incoming_requests' %}">
+            {% trans "View requests" %}
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">💬</div>
+
+        <h3>{% trans "Messages" %}</h3>
+
+        <p>
+            {% trans "Talk directly with buyers about your orders." %}
+        </p>
+
+        <a class="btn" href="{% url 'chat_inbox' %}">
+            {% trans "Open messages" %}
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">🌦️</div>
+
+        <h3>{% trans "Weather and crop help" %}</h3>
+
+        <p>
+            {% trans "Check the forecast and explore general crop-care guidance." %}
+        </p>
+
+        <div class="actions">
+
+            <a class="btn btn-outline" href="{% url 'weather_forecast' %}">
+                {% trans "Weather" %}
+            </a>
+
+            <a class="btn btn-outline" href="{% url 'crop_assistant' %}">
+                {% trans "Crop assistant" %}
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

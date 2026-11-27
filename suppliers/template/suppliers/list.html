@@ -1,0 +1,190 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Agricultural Supplies | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="eyebrow">Input marketplace</div>
+
+    <h1>Everything your farm needs.</h1>
+
+    <p>
+        Explore seeds, fertilizers, tools and irrigation supplies
+        from agricultural suppliers.
+    </p>
+
+    {% if user.is_authenticated %}
+        {% if user.profile.role == 'supplier' %}
+            <div class="actions">
+
+                <a class="btn btn-light" href="{% url 'my_supplies' %}">
+                    Manage My Listings
+                </a>
+
+                <a class="btn btn-light" href="{% url 'add_supply' %}">
+                    Add New Supply
+                </a>
+
+            </div>
+        {% endif %}
+    {% endif %}
+
+</section>
+
+
+<!-- Search and Category Filter -->
+<form method="get" class="card" style="margin-bottom:20px">
+
+    <div class="grid">
+
+        <div>
+            <label>Search Supplies</label>
+
+            <input
+                type="text"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search seeds, fertilizers, tools..."
+            >
+        </div>
+
+        <div>
+            <label>Category</label>
+
+            <select name="category">
+
+                <option value="">All Categories</option>
+
+                {% for value, label in categories %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <button type="submit" class="btn">
+            Search
+        </button>
+
+        <a href="{% url 'supply_list' %}" class="btn">
+            Clear Filters
+        </a>
+
+    </div>
+
+</form>
+
+
+<!-- Supplier Products -->
+<div class="grid">
+
+    {% for item in items %}
+
+        <article class="card">
+
+            {% if item.image %}
+
+                <img
+                    src="{{ item.image.url }}"
+                    alt="{{ item.name }}"
+                >
+
+            {% else %}
+
+                <div class="feature-icon">
+                    🌱
+                </div>
+
+            {% endif %}
+
+            <span class="pill">
+                {{ item.get_category_display }}
+            </span>
+
+            <h3>{{ item.name }}</h3>
+
+            <p>
+                {{ item.description|truncatewords:24 }}
+            </p>
+
+            <strong>
+                ₹{{ item.price }} / {{ item.unit }}
+            </strong>
+
+            <p class="muted">
+                Supplier: {{ item.supplier.username }}
+            </p>
+
+            <p class="muted">
+                Available Stock: {{ item.stock }} {{ item.unit }}
+            </p>
+
+            {% if item.stock > 0 %}
+
+                <span class="pill">
+                    In Stock
+                </span>
+
+            {% else %}
+
+                <span class="pill">
+                    Out of Stock
+                </span>
+
+            {% endif %}
+
+
+            <!-- Farmer Request Button -->
+            {% if user.is_authenticated %}
+
+                {% if user.profile.role == 'farmer' %}
+
+                    {% if item.stock > 0 %}
+
+                        <a
+                            href="{% url 'request_supply' item.pk %}"
+                            class="btn request-supply-btn"
+                        >
+                            Request Supply
+                        </a>
+
+                    {% else %}
+
+                        <p class="muted">
+                            Currently unavailable.
+                        </p>
+
+                    {% endif %}
+
+                {% endif %}
+
+            {% endif %}
+
+        </article>
+
+    {% empty %}
+
+        <div class="card empty">
+            No supplies found. Try another search or category.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

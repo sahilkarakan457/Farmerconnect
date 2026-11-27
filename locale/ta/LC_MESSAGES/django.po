@@ -1,0 +1,196 @@
+
+# Tamil translations for FarmerConnect.
+msgid ""
+msgstr ""
+"Project-Id-Version: FarmerConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 14:29+0530\n"
+"PO-Revision-Date: 2026-11-27 14:30+0530\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\template\accounts\farmer_profile.html:5
+msgid "Farmer Dashboard"
+msgstr "விவசாயி டாஷ்போர்டு"
+
+#: .\accounts\template\accounts\farmer_profile.html:12
+msgid "Farmer workspace"
+msgstr "விவசாயி பணியிடம்"
+
+#: .\accounts\template\accounts\farmer_profile.html:16
+msgid "Welcome"
+msgstr "வரவேற்கிறோம்"
+
+#: .\accounts\template\accounts\farmer_profile.html:20
+msgid "Bring your harvest to market, manage listings and respond to buyers."
+msgstr "உங்கள் விளைபொருட்களை சந்தைக்குக் கொண்டு வாருங்கள், பட்டியல்களை நிர்வகித்து வாங்குபவர்களுக்கு பதிலளியுங்கள்."
+
+#: .\accounts\template\accounts\farmer_profile.html:24
+msgid "Farmer"
+msgstr "விவசாயி"
+
+#: .\accounts\template\accounts\farmer_profile.html:34
+msgid "My produce"
+msgstr "எனது விளைபொருட்கள்"
+
+#: .\accounts\template\accounts\farmer_profile.html:37
+msgid "Add products, update prices and manage your available stock."
+msgstr "பொருட்களைச் சேர்த்து, விலைகளைப் புதுப்பித்து, இருப்பை நிர்வகிக்கவும்."
+
+#: .\accounts\template\accounts\farmer_profile.html:41
+msgid "Manage products"
+msgstr "பொருட்களை நிர்வகிக்கவும்"
+
+#: .\accounts\template\accounts\farmer_profile.html:48
+msgid "Buyer requests"
+msgstr "வாங்குபவர்களின் கோரிக்கைகள்"
+
+#: .\accounts\template\accounts\farmer_profile.html:51
+msgid "Review incoming purchase requests and accept or reject them."
+msgstr "வரும் கொள்முதல் கோரிக்கைகளைப் பரிசீலித்து ஏற்கவும் அல்லது நிராகரிக்கவும்."
+
+#: .\accounts\template\accounts\farmer_profile.html:55
+msgid "View requests"
+msgstr "கோரிக்கைகளைக் காண்க"
+
+#: .\accounts\template\accounts\farmer_profile.html:62
+#: .\accounts\template\accounts\industry_profile.html:62
+#: .\template\base.html:77
+msgid "Messages"
+msgstr "செய்திகள்"
+
+#: .\accounts\template\accounts\farmer_profile.html:65
+msgid "Talk directly with buyers about your orders."
+msgstr "உங்கள் ஆர்டர்கள் குறித்து வாங்குபவர்களுடன் நேரடியாகப் பேசுங்கள்."
+
+#: .\accounts\template\accounts\farmer_profile.html:69
+#: .\accounts\template\accounts\industry_profile.html:69
+msgid "Open messages"
+msgstr "செய்திகளைத் திறக்கவும்"
+
+#: .\accounts\template\accounts\farmer_profile.html:76
+msgid "Weather and crop help"
+msgstr "வானிலை மற்றும் பயிர் உதவி"
+
+#: .\accounts\template\accounts\farmer_profile.html:79
+msgid "Check the forecast and explore general crop-care guidance."
+msgstr "வானிலை முன்னறிவிப்பைப் பார்த்து பயிர் பராமரிப்பு வழிகாட்டுதல்களை அறியுங்கள்."
+
+#: .\accounts\template\accounts\farmer_profile.html:85 .\template\base.html:69
+msgid "Weather"
+msgstr "வானிலை"
+
+#: .\accounts\template\accounts\farmer_profile.html:89 .\template\base.html:65
+msgid "Crop assistant"
+msgstr "பயிர் உதவியாளர்"
+
+#: .\accounts\template\accounts\industry_profile.html:5
+msgid "Industry Buyer Dashboard"
+msgstr "தொழில்துறை வாங்குபவர் டாஷ்போர்டு"
+
+#: .\accounts\template\accounts\industry_profile.html:12
+msgid "Industry buyer workspace"
+msgstr "தொழில்துறை வாங்குபவர் பணியிடம்"
+
+#: .\accounts\template\accounts\industry_profile.html:16
+msgid "Source directly from farmers."
+msgstr "விவசாயிகளிடமிருந்து நேரடியாகப் பொருட்களைப் பெறுங்கள்."
+
+#: .\accounts\template\accounts\industry_profile.html:20
+msgid ""
+"Discover fresh produce, send purchase requests and coordinate directly with "
+"growers."
+msgstr ""
+"புதிய விளைபொருட்களைக் கண்டறிந்து, கொள்முதல் கோரிக்கைகளை அனுப்பி, "
+"விவசாயிகளுடன் நேரடியாக ஒருங்கிணையுங்கள்."
+
+#: .\accounts\template\accounts\industry_profile.html:24
+msgid "Industry Buyer"
+msgstr "தொழில்துறை வாங்குபவர்"
+
+#: .\accounts\template\accounts\industry_profile.html:34
+msgid "Farmer marketplace"
+msgstr "விவசாயிகள் சந்தை"
+
+#: .\accounts\template\accounts\industry_profile.html:37
+msgid "Explore produce listings and find farmers by product and location."
+msgstr "விளைபொருள் பட்டியல்களைப் பார்த்து, பொருள் மற்றும் இடத்தின் அடிப்படையில் விவசாயிகளைக் கண்டறியுங்கள்."
+
+#: .\accounts\template\accounts\industry_profile.html:41
+msgid "Browse produce"
+msgstr "விளைபொருட்களைப் பார்க்கவும்"
+
+#: .\accounts\template\accounts\industry_profile.html:48
+msgid "My orders"
+msgstr "எனது ஆர்டர்கள்"
+
+#: .\accounts\template\accounts\industry_profile.html:51
+msgid "Track requests and pay after the farmer accepts."
+msgstr "கோரிக்கைகளைக் கண்காணித்து, விவசாயி ஏற்றுக்கொண்ட பிறகு பணம் செலுத்துங்கள்."
+
+#: .\accounts\template\accounts\industry_profile.html:55
+msgid "Track orders"
+msgstr "ஆர்டர்களைக் கண்காணிக்கவும்"
+
+#: .\accounts\template\accounts\industry_profile.html:65
+msgid "Discuss quantity, delivery and availability with farmers."
+msgstr "அளவு, விநியோகம் மற்றும் கிடைக்கும் தன்மை குறித்து விவசாயிகளுடன் கலந்துரையாடுங்கள்."
+
+#: .\accounts\template\accounts\industry_profile.html:76
+msgid "Agricultural supplies"
+msgstr "விவசாயப் பொருட்கள்"
+
+#: .\accounts\template\accounts\industry_profile.html:79
+msgid "Explore inputs and equipment listed by suppliers."
+msgstr "வழங்குநர்கள் பட்டியலிட்டுள்ள விவசாய இடுபொருட்கள் மற்றும் உபகரணங்களைப் பாருங்கள்."
+
+#: .\accounts\template\accounts\industry_profile.html:83
+msgid "Browse supplies"
+msgstr "விவசாயப் பொருட்களைப் பார்க்கவும்"
+
+#: .\template\base.html:57
+msgid "Marketplace"
+msgstr "சந்தை"
+
+#: .\template\base.html:61
+msgid "Agri supplies"
+msgstr "விவசாயப் பொருட்கள்"
+
+#: .\template\base.html:73
+msgid "Orders"
+msgstr "ஆர்டர்கள்"
+
+#: .\template\base.html:81
+msgid "Alerts"
+msgstr "எச்சரிக்கைகள்"
+
+#: .\template\base.html:86
+msgid "My profile"
+msgstr "எனது சுயவிவரம்"
+
+#: .\template\base.html:103
+msgid "Choose language"
+msgstr "மொழியைத் தேர்ந்தெடுக்கவும்"
+
+#: .\template\base.html:168
+msgid "Log out"
+msgstr "வெளியேறு"
+
+#: .\template\base.html:176
+msgid "Sign in"
+msgstr "உள்நுழையவும்"
+
+#: .\template\base.html:220
+msgid "Building a stronger agricultural community, one connection at a time."
+msgstr "ஒவ்வொரு இணைப்பின் மூலமும் வலுவான விவசாய சமூகத்தை உருவாக்குகிறோம்."
+
+#: .\template\base.html:227
+msgid "A better journey from farm to market."
+msgstr "பண்ணையிலிருந்து சந்தை வரை சிறந்த பயணம்."
+
+#: .\template\base.html:232
+msgid "Use agricultural inputs responsibly and follow local expert guidance."
+msgstr "விவசாய இடுபொருட்களைப் பொறுப்புடன் பயன்படுத்தி, உள்ளூர் நிபுணர்களின் வழிகாட்டுதலைப் பின்பற்றுங்கள்."

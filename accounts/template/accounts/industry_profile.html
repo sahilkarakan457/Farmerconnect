@@ -1,0 +1,89 @@
+
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Industry Buyer Dashboard" %}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="eyebrow">
+        {% trans "Industry buyer workspace" %}
+    </div>
+
+    <h1>
+        {% trans "Source directly from farmers." %}
+    </h1>
+
+    <p>
+        {% trans "Discover fresh produce, send purchase requests and coordinate directly with growers." %}
+    </p>
+
+    <span class="pill">
+        {% trans "Industry Buyer" %}
+    </span>
+
+</section>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="feature-icon">🧺</div>
+
+        <h3>{% trans "Farmer marketplace" %}</h3>
+
+        <p>
+            {% trans "Explore produce listings and find farmers by product and location." %}
+        </p>
+
+        <a class="btn" href="{% url 'product_list' %}">
+            {% trans "Browse produce" %}
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">📦</div>
+
+        <h3>{% trans "My orders" %}</h3>
+
+        <p>
+            {% trans "Track requests and pay after the farmer accepts." %}
+        </p>
+
+        <a class="btn" href="{% url 'my_orders' %}">
+            {% trans "Track orders" %}
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">💬</div>
+
+        <h3>{% trans "Messages" %}</h3>
+
+        <p>
+            {% trans "Discuss quantity, delivery and availability with farmers." %}
+        </p>
+
+        <a class="btn" href="{% url 'chat_inbox' %}">
+            {% trans "Open messages" %}
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">🚜</div>
+
+        <h3>{% trans "Agricultural supplies" %}</h3>
+
+        <p>
+            {% trans "Explore inputs and equipment listed by suppliers." %}
+        </p>
+
+        <a class="btn btn-outline" href="{% url 'supply_list' %}">
+            {% trans "Browse supplies" %}
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

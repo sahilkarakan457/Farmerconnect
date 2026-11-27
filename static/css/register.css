@@ -1,0 +1,476 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.register-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: #183b2b;
+    background:
+        radial-gradient(circle at 5% 10%, #dcebd1 0, transparent 28%),
+        radial-gradient(circle at 95% 80%, #d9eee0 0, transparent 30%),
+        #f5f8f3;
+}
+
+.register-wrapper {
+    width: min(900px, calc(100% - 30px));
+    margin: auto;
+    padding: 28px 0 35px;
+}
+
+.register-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: 800 23px 'Manrope', sans-serif;
+    color: #183b2b;
+    text-decoration: none;
+}
+
+.brand-icon {
+    font-size: 29px;
+}
+
+.brand-highlight {
+    color: #36935a;
+}
+
+.header-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #7d9181;
+}
+
+.register-card {
+    padding: clamp(24px, 5vw, 48px);
+    background: rgba(255, 255, 255, .94);
+    border: 1px solid #e1eae0;
+    border-radius: 25px;
+    box-shadow: 0 25px 80px rgba(24, 59, 43, .10);
+    animation: cardEnter .7s ease both;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-label {
+    color: #36935a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.welcome-section h1 {
+    margin: 12px 0;
+    font: 800 clamp(29px, 5vw, 42px) 'Manrope', sans-serif;
+    letter-spacing: -1.5px;
+}
+
+.welcome-section h1 span {
+    color: #37945b;
+}
+
+.welcome-section p,
+.section-heading p {
+    color: #849087;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font: 800 17px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+}
+
+.step-number {
+    font-size: 10px;
+    font-weight: 800;
+    color: #39965c;
+    white-space: nowrap;
+}
+
+.role-section,
+.account-section,
+.details-section,
+.common-section {
+    margin-bottom: 34px;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.role-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-height: 175px;
+    padding: 20px 15px;
+    background: #fbfdf9;
+    border: 1.5px solid #e5ece2;
+    border-radius: 17px;
+    cursor: pointer;
+    transition: .25s ease;
+    font-family: inherit;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    border-color: #80b891;
+    box-shadow: 0 12px 25px #2b754014;
+}
+
+.role-card.selected {
+    background: #eff8ef;
+    border: 2px solid #37945b;
+    box-shadow: 0 9px 25px #2b75401c;
+}
+
+.role-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.role-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #234a33;
+}
+
+.role-description {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #849087;
+    margin-top: 7px;
+}
+
+.role-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #37945b;
+    color: white;
+    font-size: 12px;
+    opacity: 0;
+    transform: scale(.7);
+    transition: .2s;
+}
+
+.role-card.selected .role-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hidden-role-field {
+    display: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.field label {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #385a43;
+}
+
+.field input,
+.field select,
+.field textarea,
+.register-card .form-control {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #e0e9df;
+    border-radius: 10px;
+    background: #fafcf9;
+    color: #234a33;
+    outline: none;
+    font: 13px 'DM Sans', sans-serif;
+    transition: .2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.register-card .form-control:focus {
+    border-color: #45a369;
+    background: #fff;
+    box-shadow: 0 0 0 4px #45a36918;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.details-section {
+    display: none;
+    padding: 23px;
+    border: 1px solid #e0ebdf;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #f7fbf5, #ffffff);
+}
+
+.details-section.visible,
+.common-section.visible {
+    display: block;
+    animation: sectionEnter .35s ease both;
+}
+
+@keyframes sectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.common-section {
+    padding: 23px;
+    border: 1px solid #e0ebdf;
+    border-radius: 17px;
+    background: #fbfdfb;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #37945b;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.submit-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #246a40, #43a566);
+    color: white;
+    font: 800 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 9px 20px #2b75402b;
+    transition: .25s;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px #2b75403b;
+}
+
+.submit-button span {
+    font-size: 20px;
+}
+
+.login-text {
+    margin: 23px 0 0;
+    text-align: center;
+    color: #859087;
+    font-size: 12px;
+}
+
+.login-text a {
+    color: #31834f;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.field-error,
+.error-box {
+    display: block;
+    margin-top: 5px;
+    color: #c43d3d;
+    font-size: 11px;
+}
+
+.error-box {
+    margin-bottom: 20px;
+}
+
+.register-footer {
+    padding-top: 22px;
+    text-align: center;
+    color: #879488;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    .register-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .header-tag {
+        font-size: 9px;
+    }
+
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: 42px 1fr 22px;
+        align-items: center;
+        gap: 4px 10px;
+    }
+
+    .role-icon {
+        grid-row: span 2;
+        margin: 0;
+    }
+
+    .role-name {
+        grid-column: 2;
+    }
+
+    .role-description {
+        grid-column: 2;
+        margin-top: 0;
+    }
+
+    .role-check {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .details-section,
+    .common-section {
+        padding: 17px;
+    }
+}
+.profile-upload-section {
+    margin-bottom: 30px;
+    padding: 22px;
+    border: 1px solid #e0ebdf;
+    border-radius: 17px;
+    background: #fbfdfb;
+}
+
+.photo-upload-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.photo-preview {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e9f4e9;
+    border: 3px solid #d6e9d6;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-size: 38px;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-button {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #287b47;
+    color: white;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.photo-upload-content p {
+    color: #879087;
+    font-size: 11px;
+}

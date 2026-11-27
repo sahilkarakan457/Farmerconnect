@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Supply Listing{% endblock %}{% block content %}<div class="form-card"><div class="eyebrow">Supplier workspace</div><h1>{% if item %}Update listing{% else %}Add a supply{% endif %}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn">Save listing</button></form></div>{% endblock %}

@@ -1,0 +1,252 @@
+
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
+<!doctype html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#183b2b">
+
+    <title>{% block title %}FarmerConnect{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/farmerconnect.css' %}?v=4">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="header-inner">
+
+        <!-- BRAND LOGO -->
+
+        <a class="brand" href="{% url 'dashboard' %}">
+            <span class="brand-symbol">f<span>.</span></span>
+
+            <span class="brand-copy">
+                Farmer<span>Connect</span>
+                <small>GROW • CONNECT • PROSPER</small>
+            </span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                onclick="const n=document.querySelector('.navlinks');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+            ☰
+        </button>
+
+        <!-- NAVIGATION -->
+
+        <nav class="navlinks" aria-label="Main navigation">
+
+            <a href="{% url 'product_list' %}">
+                {% trans "Marketplace" %}
+            </a>
+
+            <a href="{% url 'supply_list' %}">
+                {% trans "Agri supplies" %}
+            </a>
+
+            <a href="{% url 'crop_assistant' %}">
+                {% trans "Crop assistant" %}
+            </a>
+
+            <a href="{% url 'weather_forecast' %}">
+                {% trans "Weather" %}
+            </a>
+
+            <a href="{% url 'my_orders' %}">
+                {% trans "Orders" %}
+            </a>
+
+            <a href="{% url 'chat_inbox' %}">
+                {% trans "Messages" %}
+            </a>
+
+            <a href="{% url 'notification_inbox' %}">
+                {% trans "Alerts" %}
+            </a>
+
+            {% if user.is_authenticated %}
+                <a class="nav-profile" href="{% url 'profile' %}">
+                    {% trans "My profile" %}
+                </a>
+            {% endif %}
+
+            <!-- LANGUAGE SELECTOR -->
+
+            <form class="language-form"
+                  action="{% url 'set_language' %}"
+                  method="post">
+
+                {% csrf_token %}
+
+                <input name="next"
+                       type="hidden"
+                       value="{{ request.get_full_path }}">
+
+                <label class="sr-only" for="language-choice">
+                    {% trans "Choose language" %}
+                </label>
+
+                <select id="language-choice"
+                        name="language"
+                        onchange="this.form.submit()">
+
+                    <option value="en"
+                        {% if CURRENT_LANGUAGE == 'en' %}selected{% endif %}>
+                        English
+                    </option>
+
+                    <option value="hi"
+                        {% if CURRENT_LANGUAGE == 'hi' %}selected{% endif %}>
+                        हिन्दी - Hindi
+                    </option>
+
+                    <option value="mr"
+                        {% if CURRENT_LANGUAGE == 'mr' %}selected{% endif %}>
+                        मराठी - Marathi
+                    </option>
+
+                    <option value="gu"
+                        {% if CURRENT_LANGUAGE == 'gu' %}selected{% endif %}>
+                        ગુજરાતી - Gujarati
+                    </option>
+
+                    <option value="ta"
+                        {% if CURRENT_LANGUAGE == 'ta' %}selected{% endif %}>
+                        தமிழ் - Tamil
+                    </option>
+
+                    <option value="bn"
+                        {% if CURRENT_LANGUAGE == 'bn' %}selected{% endif %}>
+                        বাংলা - Bengali
+                    </option>
+
+                </select>
+
+            </form>
+
+            <!-- DAY/NIGHT MODE -->
+
+            <button type="button"
+                    class="theme-toggle"
+                    data-theme-toggle
+                    aria-label="Switch to dark mode"
+                    title="Switch to dark mode"
+                    aria-pressed="false">
+
+                <span data-theme-icon>🌙</span>
+
+            </button>
+
+            <!-- LOGIN / LOGOUT -->
+
+            {% if user.is_authenticated %}
+
+                <form class="logout-form"
+                      action="{% url 'logout' %}"
+                      method="post">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="logout-link">
+                        {% trans "Log out" %}
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a class="nav-profile" href="{% url 'login' %}">
+                    {% trans "Sign in" %}
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="page-wrap">
+
+    {% if messages %}
+        <div class="messages">
+
+            {% for message in messages %}
+                <div class="notice {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <div>
+
+            <a class="footer-brand" href="{% url 'dashboard' %}">
+                FarmerConnect
+            </a>
+
+            <p>
+                {% trans "Building a stronger agricultural community, one connection at a time." %}
+            </p>
+
+        </div>
+
+        <div class="footer-note">
+
+            {% trans "A better journey from farm to market." %}
+
+            <br>
+
+            <span>
+                {% trans "Use agricultural inputs responsibly and follow local expert guidance." %}
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 FarmerConnect. All rights reserved.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script src="{% static 'js/farmerconnect.js' %}?v=4"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

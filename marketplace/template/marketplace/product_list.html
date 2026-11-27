@@ -1,0 +1,503 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Farmer Marketplace | FarmerConnect{% endblock %}
+
+{% block extra_head %}
+<style>
+.marketplace-page {
+    display: grid;
+    gap: 24px;
+}
+
+.marketplace-filters {
+    padding: 24px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.filter-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-height: 44px;
+}
+
+.filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.clear-filter {
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 16px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-placeholder {
+    height: 210px;
+    display: grid;
+    place-items: center;
+    background: #edf5ed;
+    border-radius: 12px;
+    font-size: 55px;
+}
+
+.product-card h3 {
+    margin: 4px 0;
+}
+
+.product-name-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-name-link:hover {
+    color: #237344;
+}
+
+.product-description {
+    line-height: 1.6;
+    min-height: 48px;
+}
+
+.product-price {
+    font-size: 21px;
+    font-weight: 800;
+    color: #237344;
+}
+
+.product-info {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.stock-label {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.stock-available {
+    background: #e4f6e9;
+    color: #176b35;
+}
+
+.stock-unavailable {
+    background: #ffe8e8;
+    color: #a52c2c;
+}
+
+.product-button {
+    margin-top: auto;
+    text-align: center;
+    text-decoration: none;
+}
+
+.view-details-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px;
+    border: 1px solid #237344;
+    color: #237344;
+    background: transparent;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.view-details-button:hover {
+    background: #e8f5e9;
+}
+
+.empty-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+@media (max-width: 900px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image,
+    .product-placeholder {
+        height: 190px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="marketplace-page">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="eyebrow">Farm to business</div>
+
+        <h1>Fresh produce. Direct connections.</h1>
+
+        <p>
+            Discover quality agricultural products listed by farmers
+            and connect directly with growers to place purchase requests.
+        </p>
+    </section>
+
+
+    <!-- SEARCH AND FILTER SECTION -->
+
+    <form method="get" class="card marketplace-filters">
+
+        <h2>Find agricultural products</h2>
+
+        <div class="filter-grid">
+
+            <div class="filter-field">
+                <label for="search">Search product</label>
+
+                <input
+                    type="text"
+                    id="search"
+                    name="search"
+                    value="{{ search_query }}"
+                    placeholder="Tomato, rice, mango..."
+                >
+            </div>
+
+
+            <div class="filter-field">
+                <label for="category">Category</label>
+
+                <select id="category" name="category">
+
+                    <option value="">All categories</option>
+
+                    {% for value, label in categories %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="filter-field">
+                <label for="location">Farmer location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    value="{{ selected_location }}"
+                    placeholder="District or village"
+                >
+            </div>
+
+
+            <div class="filter-field">
+                <label for="sort">Sort products</label>
+
+                <select id="sort" name="sort">
+
+                    <option value="">Default (Newest)</option>
+
+                    <option
+                        value="price_low"
+                        {% if selected_sort == 'price_low' %}selected{% endif %}
+                    >
+                        Price: Low to High
+                    </option>
+
+                    <option
+                        value="price_high"
+                        {% if selected_sort == 'price_high' %}selected{% endif %}
+                    >
+                        Price: High to Low
+                    </option>
+
+                    <option
+                        value="newest"
+                        {% if selected_sort == 'newest' %}selected{% endif %}
+                    >
+                        Newest First
+                    </option>
+
+                    <option
+                        value="oldest"
+                        {% if selected_sort == 'oldest' %}selected{% endif %}
+                    >
+                        Oldest First
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="filter-actions">
+
+            <button type="submit" class="btn">
+                Search Products
+            </button>
+
+            <a
+                href="{% url 'product_list' %}"
+                class="btn btn-outline clear-filter"
+            >
+                Clear Filters
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- PRODUCT LIST -->
+
+    <section>
+
+        <div style="margin-bottom:18px;">
+            <h2>Available Products</h2>
+
+            <p class="muted">
+                Explore fresh products directly from farmers.
+            </p>
+        </div>
+
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <article class="card product-card">
+
+                <!-- PRODUCT IMAGE -->
+
+                {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                    class="product-image"
+                >
+
+                {% else %}
+
+                <div class="product-placeholder">
+                    🌱
+                </div>
+
+                {% endif %}
+
+
+                <!-- CATEGORY -->
+
+                <span class="pill">
+                    {{ product.get_category_display }}
+                </span>
+
+
+                <!-- PRODUCT NAME -->
+
+                <h3>
+                    <a
+                        href="{% url 'product_detail' product.pk %}"
+                        class="product-name-link"
+                    >
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="product-description">
+                    {{ product.description|truncatewords:22 }}
+                </p>
+
+
+                <!-- PRICE -->
+
+                <div class="product-price">
+                    ₹{{ product.price }}
+                    / {{ product.get_measurement_unit_display }}
+                </div>
+
+
+                <!-- STOCK STATUS -->
+
+                {% if product.quantity > 0 %}
+
+                <span class="stock-label stock-available">
+                    ✓ In Stock
+                </span>
+
+                {% else %}
+
+                <span class="stock-label stock-unavailable">
+                    Out of Stock
+                </span>
+
+                {% endif %}
+
+
+                <!-- FARMER DETAILS -->
+
+                <div class="product-info muted">
+
+                    <strong>Farmer:</strong>
+                    {{ product.farmer.username }}
+
+                    <br>
+
+                    <strong>Location:</strong>
+                    {{ product.farmer.profile.location|default:'Location not provided' }}
+
+                    <br>
+
+                    <strong>Available quantity:</strong>
+                    {{ product.quantity }}
+                    {{ product.get_measurement_unit_display }}
+
+                </div>
+
+
+                <!-- VIEW DETAILS BUTTON -->
+
+                <a
+                    href="{% url 'product_detail' product.pk %}"
+                    class="view-details-button"
+                >
+                    View Details
+                </a>
+
+
+                <!-- ACTION BUTTONS -->
+
+                {% if user.is_authenticated %}
+
+                    {% if user != product.farmer and user.profile.role == 'industry' %}
+
+                        {% if product.quantity > 0 %}
+
+                        <a
+                            class="btn product-button"
+                            href="{% url 'create_order' product.pk %}"
+                        >
+                            Request to Buy
+                        </a>
+
+                        {% else %}
+
+                        <span class="muted">
+                            Currently unavailable
+                        </span>
+
+                        {% endif %}
+
+
+                    {% elif user == product.farmer %}
+
+                    <a
+                        class="btn btn-outline product-button"
+                        href="{% url 'edit_product' product.pk %}"
+                    >
+                        Manage Listing
+                    </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <span class="muted">
+                        Sign in as an industry buyer to request this product.
+                    </span>
+
+                {% endif %}
+
+            </article>
+
+
+            {% empty %}
+
+            <div class="card empty-products">
+
+                <h3>No products found</h3>
+
+                <p class="muted">
+                    Try another search term or remove some filters.
+                </p>
+
+                <a href="{% url 'product_list' %}" class="btn">
+                    View All Products
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

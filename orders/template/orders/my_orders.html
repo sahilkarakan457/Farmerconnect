@@ -1,0 +1,268 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Purchase Requests | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<style>
+    .orders-hero {
+        margin-bottom: 30px;
+    }
+
+    .orders-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 22px;
+        margin-bottom: 45px;
+    }
+
+    .order-card {
+        background: #ffffff;
+        border: 1px solid #e3ebe3;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(24, 59, 43, 0.06);
+        transition: 0.2s ease;
+    }
+
+    .order-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(24, 59, 43, 0.10);
+    }
+
+    .order-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .order-id {
+        font-size: 12px;
+        color: #829087;
+    }
+
+    .order-card h3 {
+        color: #183b2b;
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .order-detail {
+        background: #f5f7f2;
+        padding: 12px 14px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #526258;
+        overflow-wrap: anywhere;
+    }
+
+    .order-detail strong {
+        color: #294b38;
+    }
+
+    .order-date {
+        font-size: 12px;
+        color: #829087;
+        margin: 15px 0;
+    }
+
+    .order-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .order-actions form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .order-actions select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d7e2d9;
+        border-radius: 9px;
+        background: #ffffff;
+        font-size: 14px;
+    }
+
+    .order-actions .btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .payment-note {
+        background: #edf5eb;
+        color: #24563d;
+        border-radius: 9px;
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    .empty-orders {
+        max-width: 550px;
+        margin: 20px auto 45px;
+        padding: 40px 25px;
+        text-align: center;
+        background: #ffffff;
+        border: 1px solid #e3ebe3;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(24, 59, 43, 0.06);
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .empty-orders h3 {
+        color: #183b2b;
+        margin-bottom: 10px;
+    }
+
+    .empty-orders p {
+        color: #718078;
+        margin-bottom: 22px;
+    }
+
+    @media(max-width: 600px) {
+        .order-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<section class="hero orders-hero">
+
+    <div class="eyebrow">Buyer workspace · Orders</div>
+
+    <h1>My purchase requests.</h1>
+
+    <p>
+        Track each request, message the farmer and complete payment after acceptance.
+    </p>
+
+</section>
+
+<div class="orders-grid">
+
+    {% for order in orders %}
+
+    <article class="order-card">
+
+        <div class="order-top">
+
+            <span class="pill">
+                {{ order.get_status_display }}
+            </span>
+
+            <span class="order-id">
+                Order #{{ order.id }}
+            </span>
+
+        </div>
+
+        <h3>{{ order.product.name }}</h3>
+
+        <div class="order-detail">
+            <strong>Farmer:</strong>
+            {{ order.farmer.username }}
+        </div>
+
+        <div class="order-detail">
+            <strong>Quantity:</strong>
+            {{ order.quantity }}
+        </div>
+
+        <div class="order-detail">
+            <strong>Price per unit:</strong>
+            ₹{{ order.product.price }}
+        </div>
+
+        <div class="order-detail">
+            <strong>Estimated total:</strong>
+            ₹{{ order.product.price }} × {{ order.quantity }}
+        </div>
+
+        <div class="order-date">
+            Requested on {{ order.created_at|date:'d M Y, H:i' }}
+        </div>
+
+        <div class="order-actions">
+
+            <a class="btn btn-outline"
+               href="{% url 'chat_room' order.pk %}">
+                Message farmer →
+            </a>
+
+            {% if order.status == 'accepted' %}
+
+            <div class="payment-note">
+                Your request has been accepted. You can continue to payment.
+            </div>
+
+            <form method="post"
+                  action="{% url 'choose_payment' order.pk %}">
+
+                {% csrf_token %}
+
+                <select name="method" required>
+                    <option value="cod">Cash on delivery</option>
+                    <option value="online">Online payment</option>
+                </select>
+
+                <button class="btn" type="submit">
+                    Continue to payment →
+                </button>
+
+            </form>
+
+            {% elif order.status == 'pending' %}
+
+            <div class="payment-note">
+                Waiting for the farmer to review your request.
+            </div>
+
+            {% else %}
+
+            <div class="payment-note">
+                This request was declined.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <div class="empty-orders">
+
+        <div class="empty-icon">🛒</div>
+
+        <h3>No purchase requests yet</h3>
+
+        <p>
+            Explore fresh products directly from farmers and place your first request.
+        </p>
+
+        <a class="btn" href="{% url 'product_list' %}">
+            Browse Marketplace →
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

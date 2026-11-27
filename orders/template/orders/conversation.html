@@ -1,0 +1,272 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Conversation | FarmerConnect{% endblock %}
+
+{% block content %}
+
+<style>
+    .conversation-hero {
+        margin-bottom: 25px;
+    }
+
+    .conversation-card {
+        max-width: 850px;
+        margin: 0 auto 45px;
+        padding: 25px;
+        background: #ffffff;
+        border: 1px solid #e3ebe3;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(24, 59, 43, 0.07);
+    }
+
+    .conversation-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e5ebe5;
+        margin-bottom: 20px;
+    }
+
+    .conversation-avatar {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #edf5eb;
+        border-radius: 50%;
+        font-size: 23px;
+    }
+
+    .conversation-header h3 {
+        color: #183b2b;
+        margin: 0 0 5px;
+    }
+
+    .conversation-header p {
+        color: #718078;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .chat-list {
+        min-height: 280px;
+        max-height: 480px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 15px 5px;
+    }
+
+    .chat-bubble {
+        max-width: 75%;
+        width: fit-content;
+        padding: 13px 16px;
+        background: #f0f4ed;
+        border-radius: 14px 14px 14px 3px;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-bubble.mine {
+        align-self: flex-end;
+        background: #24563d;
+        color: #ffffff;
+        border-radius: 14px 14px 3px 14px;
+    }
+
+    .chat-bubble strong {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 7px;
+        color: #24563d;
+    }
+
+    .chat-bubble.mine strong {
+        color: #d9efad;
+    }
+
+    .chat-bubble p {
+        margin: 0;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+
+    .chat-meta {
+        font-size: 10px;
+        margin-top: 8px;
+        opacity: 0.7;
+        text-align: right;
+    }
+
+    .chat-empty {
+        text-align: center;
+        color: #718078;
+        padding: 55px 15px;
+        background: #f8faf6;
+        border-radius: 13px;
+    }
+
+    .chat-empty-icon {
+        font-size: 35px;
+        margin-bottom: 12px;
+    }
+
+    .message-form {
+        border-top: 1px solid #e5ebe5;
+        padding-top: 22px;
+        margin-top: 20px;
+    }
+
+    .message-form label {
+        display: block;
+        color: #294b38;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .message-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+        border: 1px solid #d7e2d9;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+        outline: none;
+    }
+
+    .message-form textarea:focus {
+        border-color: #3d8053;
+        box-shadow: 0 0 0 3px rgba(61, 128, 83, 0.12);
+    }
+
+    .message-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 600px) {
+        .conversation-card {
+            padding: 18px;
+        }
+
+        .chat-bubble {
+            max-width: 90%;
+        }
+
+        .message-actions {
+            flex-direction: column;
+        }
+
+        .message-actions .btn {
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+    }
+</style>
+
+<section class="hero conversation-hero">
+
+    <div class="eyebrow">FarmerConnect · Messages</div>
+
+    <h1>{{ order.product.name }}</h1>
+
+    <p>
+        Conversation with {{ receiver.username }} · Order #{{ order.id }}
+    </p>
+
+</section>
+
+<section class="card conversation-card">
+
+    <div class="conversation-header">
+
+        <div class="conversation-avatar">💬</div>
+
+        <div>
+            <h3>{{ receiver.username }}</h3>
+            <p>Order discussion · FarmerConnect</p>
+        </div>
+
+    </div>
+
+    <div class="chat-list">
+
+        {% for msg in messages %}
+
+        <div class="chat-bubble {% if msg.sender == request.user %}mine{% endif %}">
+
+            <strong>
+                {% if msg.sender == request.user %}
+                    You
+                {% else %}
+                    {{ msg.sender.username }}
+                {% endif %}
+            </strong>
+
+            <p>{{ msg.message }}</p>
+
+            <div class="chat-meta">
+                {{ msg.created_at|date:'d M Y, H:i' }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="chat-empty">
+
+            <div class="chat-empty-icon">✉️</div>
+
+            <strong>Start the conversation</strong>
+
+            <p>
+                Send a message to coordinate your order.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <form method="post" class="message-form">
+
+        {% csrf_token %}
+
+        <label for="message">Your message</label>
+
+        <textarea
+            id="message"
+            name="message"
+            rows="3"
+            maxlength="4000"
+            placeholder="Write a message to the farmer or buyer..."
+            required></textarea>
+
+        <div class="message-actions">
+
+            <button class="btn" type="submit">
+                Send message →
+            </button>
+
+            <a class="btn btn-outline"
+               href="{% url 'message_inbox' %}">
+                Back to inbox
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

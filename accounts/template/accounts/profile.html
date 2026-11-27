@@ -1,0 +1,164 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.user.username }} | FarmerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+
+<div class="profile-page">
+
+    <nav class="topbar">
+        <a href="/" class="logo">🌱 FarmerConnect</a>
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}" class="active">My Profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <main class="profile-container">
+
+        <section class="profile-header">
+
+            <div class="profile-photo">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile photo">
+                {% else %}
+                    <div class="default-avatar">👤</div>
+                {% endif %}
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-title">
+                    <h1>{{ profile.user.username }}</h1>
+                    <a href="{% url 'edit_profile' %}" class="edit-button">
+                        ✎ Edit Profile
+                    </a>
+                </div>
+
+                <span class="role-badge">
+                    {{ profile.get_role_display }}
+                </span>
+
+                <div class="profile-stats">
+                    <div>
+                        <strong>{{ profile.user.first_name }} {{ profile.user.last_name }}</strong>
+                        <span>Name</span>
+                    </div>
+                    <div>
+                        <strong>{{ profile.location|default:"Not added" }}</strong>
+                        <span>Location</span>
+                    </div>
+                    <div>
+                        <strong>{{ profile.phone|default:"Not added" }}</strong>
+                        <span>Contact</span>
+                    </div>
+                </div>
+
+                <div class="bio">
+                    <h3>
+                        {% if profile.role == 'farmer' %}
+                            🌾 {{ profile.farm_name|default:"My Farm" }}
+                        {% elif profile.role == 'industry' %}
+                            🏭 {{ profile.organization_name|default:"My Company" }}
+                        {% else %}
+                            🚜 {{ profile.organization_name|default:"My Business" }}
+                        {% endif %}
+                    </h3>
+
+                    <p>{{ profile.description|default:"Welcome to my FarmerConnect profile. I am excited to connect with the agricultural community." }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="details-card">
+            <h2>About My Account</h2>
+
+            {% if profile.role == 'farmer' %}
+
+                <div class="detail-row">
+                    <span>Farm Name</span>
+                    <strong>{{ profile.farm_name|default:"Not added" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Crops Grown</span>
+                    <strong>{{ profile.crops_grown|default:"Not added" }}</strong>
+                </div>
+
+            {% elif profile.role == 'industry' %}
+
+                <div class="detail-row">
+                    <span>Company</span>
+                    <strong>{{ profile.organization_name|default:"Not added" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Industry Type</span>
+                    <strong>{{ profile.industry_type|default:"Not added" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Purchasing Requirements</span>
+                    <strong>{{ profile.purchasing_requirements|default:"Not added" }}</strong>
+                </div>
+
+            {% elif profile.role == 'supplier' %}
+
+                <div class="detail-row">
+                    <span>Business Name</span>
+                    <strong>{{ profile.organization_name|default:"Not added" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Supplier Category</span>
+                    <strong>{{ profile.supplier_category|default:"Not added" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Products Supplied</span>
+                    <strong>{{ profile.products_supplied|default:"Not added" }}</strong>
+                </div>
+
+            {% endif %}
+
+            <div class="detail-row">
+                <span>Email</span>
+                <strong>{{ profile.user.email }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Phone</span>
+                <strong>{{ profile.phone|default:"Not added" }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Location</span>
+                <strong>{{ profile.location|default:"Not added" }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Address</span>
+                <strong>{{ profile.address|default:"Not added" }}</strong>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

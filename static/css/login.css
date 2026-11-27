@@ -1,0 +1,274 @@
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #172b21;
+    background: #f4f7f2;
+    font-synthesis: none
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-height: 100vh
+}
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(320px, 45%) 1fr
+}
+
+.auth-visual {
+    padding: clamp(32px, 6vw, 78px);
+    background: linear-gradient(145deg, #0e3325, #1c6842 70%, #8eaa61);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh
+}
+
+.auth-brand {
+    font-size: 24px;
+    font-weight: 850;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -.7px
+}
+
+.visual-copy {
+    max-width: 520px
+}
+
+.visual-tag,
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #b7d79b
+}
+
+.visual-copy h1 {
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.06;
+    letter-spacing: -2px;
+    margin: 18px 0
+}
+
+.visual-copy p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #dcebdc;
+    max-width: 430px
+}
+
+.visual-copy ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+    line-height: 2.6;
+    color: #eef6eb
+}
+
+.auth-main {
+    display: grid;
+    place-items: center;
+    padding: 35px 22px
+}
+
+.auth-card {
+    width: min(440px, 100%);
+    background: #fff;
+    border: 1px solid #e7ece5;
+    border-radius: 24px;
+    padding: clamp(25px, 4vw, 42px);
+    box-shadow: 0 24px 70px #183d2510
+}
+
+.auth-card .eyebrow {
+    color: #3b8051
+}
+
+.auth-card h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin: 10px 0
+}
+
+.subcopy {
+    color: #78857b;
+    margin: 0 0 26px
+}
+
+.social-stack {
+    display: grid;
+    gap: 11px
+}
+
+.social-button {
+    height: 49px;
+    border: 1px solid #e0e6df;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #24342a;
+    font-weight: 700;
+    background: #fff
+}
+
+.social-disabled {
+    background: #f8faf7;
+    color: #8b968d;
+    cursor: not-allowed;
+    font-size: 12px
+}
+
+.social-button:hover {
+    background: #f7faf6;
+    border-color: #9db5a1
+}
+
+.social-button b {
+    font-size: 18px
+}
+
+.google b {
+    color: #4285f4
+}
+
+.facebook b {
+    color: #1877f2
+}
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #98a199;
+    font-size: 12px;
+    margin: 23px 0
+}
+
+.or-divider:before,
+.or-divider:after {
+    content: "";
+    height: 1px;
+    background: #e8ece7;
+    flex: 1
+}
+
+.form-group {
+    display: grid;
+    gap: 7px;
+    margin: 15px 0
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 750
+}
+
+.form-group input {
+    width: 100%;
+    height: 47px;
+    border: 1px solid #dce4dc;
+    border-radius: 10px;
+    padding: 0 13px;
+    font: inherit;
+    outline: none
+}
+
+.form-group input:focus {
+    border-color: #41865a;
+    box-shadow: 0 0 0 3px #41865a18
+}
+
+.auth-options {
+    text-align: right;
+    margin: 4px 0 18px
+}
+
+.auth-options a,
+.auth-switch a {
+    color: #287344;
+    font-weight: 750;
+    text-decoration: none
+}
+
+.auth-submit {
+    height: 50px;
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    background: #1b5838;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer
+}
+
+.auth-submit span {
+    float: right;
+    margin-right: 8px
+}
+
+.auth-switch {
+    text-align: center;
+    color: #7a867d;
+    margin: 23px 0 0;
+    font-size: 14px
+}
+
+.auth-error {
+    background: #fff0ed;
+    color: #a23b2d;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin: 12px 0
+}
+
+.oauth-note {
+    font-size: 11px;
+    color: #9aa39b;
+    line-height: 1.5;
+    text-align: center;
+    margin: 18px 0 0
+}
+
+@media(max-width:800px) {
+    .auth-layout {
+        grid-template-columns: 1fr
+    }
+
+    .auth-visual {
+        min-height: 250px;
+        padding: 25px 28px
+    }
+
+    .visual-copy {
+        margin: 45px 0 28px
+    }
+
+    .visual-copy h1 {
+        font-size: 34px
+    }
+
+    .visual-copy p,
+    .visual-copy ul {
+        display: none
+    }
+
+    .auth-visual>small {
+        display: none
+    }
+
+    .auth-main {
+        padding: 25px 16px
+    }
+}

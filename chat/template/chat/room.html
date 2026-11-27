@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Conversation{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="eyebrow">Order #{{ order.pk }}</div>
+  <h1>Chat with {{ peer.username }}</h1>
+  <p class="muted">Product: {{ order.product.name }} · Live messages appear while both users are connected.</p>
+  <div id="chat-log" style="max-height:460px;overflow:auto;padding:10px 0">
+    {% for msg in conversation_messages %}
+      <div class="chat-bubble {% if msg.sender_id == user.id %}mine{% endif %}">
+        <div>{{ msg.message|linebreaksbr }}</div>
+        <div class="chat-meta">{{ msg.sender.username }} · {{ msg.created_at|date:'d M, H:i' }}</div>
+      </div>
+    {% empty %}
+      <p class="empty">Start the conversation with a message.</p>
+    {% endfor %}
+  </div>
+  <form id="chat-form" method="post">{% csrf_token %}
+    <label>Message</label>
+    <textarea id="chat-input" name="message" rows="3" maxlength="4000" required placeholder="Write a message..."></textarea>
+    <div class="actions"><button class="btn">Send message</button><a class="btn btn-outline" href="{% url 'chat_inbox' %}">Back</a></div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(()=>{
+ const log=document.getElementById('chat-log'),form=document.getElementById('chat-form'),input=document.getElementById('chat-input');
+ const scheme=location.protocol==='https:'?'wss':'ws';
+ const socket=new WebSocket(`${scheme}://${location.host}/ws/chat/{{ order.pk }}/`);
+ socket.onmessage=(event)=>{const data=JSON.parse(event.data);if(data.type!=='message')return;const bubble=document.createElement('div');bubble.className='chat-bubble'+(data.sender_id===Number('{{ user.id }}')?' mine':'');const body=document.createElement('div');body.textContent=data.message;const meta=document.createElement('div');meta.className='chat-meta';meta.textContent=data.sender+' · '+new Date(data.created_at).toLocaleTimeString();bubble.append(body,meta);log.appendChild(bubble);log.scrollTop=log.scrollHeight;};
+ form.addEventListener('submit',(e)=>{if(socket.readyState!==WebSocket.OPEN)return;e.preventDefault();const message=input.value.trim();if(!message)return;socket.send(JSON.stringify({message}));input.value='';});
+})();
+</script>
+{% endblock %}

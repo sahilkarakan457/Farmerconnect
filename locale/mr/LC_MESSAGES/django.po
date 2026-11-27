@@ -1,0 +1,147 @@
+
+# Marathi translations for FarmerConnect.
+msgid ""
+msgstr ""
+"Project-Id-Version: FarmerConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 14:29+0530\n"
+"PO-Revision-Date: 2026-11-27 14:30+0530\n"
+"Last-Translator: FarmerConnect Team\n"
+"Language-Team: Marathi\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Farmer Dashboard"
+msgstr "शेतकरी डॅशबोर्ड"
+
+msgid "Farmer workspace"
+msgstr "शेतकरी कार्यक्षेत्र"
+
+msgid "Welcome"
+msgstr "स्वागत आहे"
+
+msgid "Bring your harvest to market, manage listings and respond to buyers."
+msgstr "तुमचे पीक बाजारात आणा, उत्पादनांची यादी व्यवस्थापित करा आणि खरेदीदारांना प्रतिसाद द्या."
+
+msgid "Farmer"
+msgstr "शेतकरी"
+
+msgid "My produce"
+msgstr "माझी कृषी उत्पादने"
+
+msgid "Add products, update prices and manage your available stock."
+msgstr "उत्पादने जोडा, किंमती अद्ययावत करा आणि उपलब्ध साठ्याचे व्यवस्थापन करा."
+
+msgid "Manage products"
+msgstr "उत्पादने व्यवस्थापित करा"
+
+msgid "Buyer requests"
+msgstr "खरेदीदारांच्या विनंत्या"
+
+msgid "Review incoming purchase requests and accept or reject them."
+msgstr "आलेल्या खरेदी विनंत्यांचे पुनरावलोकन करा आणि त्या स्वीकारा किंवा नाकारा."
+
+msgid "View requests"
+msgstr "विनंत्या पहा"
+
+msgid "Messages"
+msgstr "संदेश"
+
+msgid "Talk directly with buyers about your orders."
+msgstr "तुमच्या ऑर्डरबद्दल खरेदीदारांशी थेट बोला."
+
+msgid "Open messages"
+msgstr "संदेश उघडा"
+
+msgid "Weather and crop help"
+msgstr "हवामान आणि पीकविषयक मदत"
+
+msgid "Check the forecast and explore general crop-care guidance."
+msgstr "हवामानाचा अंदाज तपासा आणि पीक काळजीविषयक मार्गदर्शन मिळवा."
+
+msgid "Weather"
+msgstr "हवामान"
+
+msgid "Crop assistant"
+msgstr "पीक सहाय्यक"
+
+msgid "Industry Buyer Dashboard"
+msgstr "औद्योगिक खरेदीदार डॅशबोर्ड"
+
+msgid "Industry buyer workspace"
+msgstr "औद्योगिक खरेदीदार कार्यक्षेत्र"
+
+msgid "Source directly from farmers."
+msgstr "शेतकऱ्यांकडून थेट खरेदी करा."
+
+msgid "Discover fresh produce, send purchase requests and coordinate directly with growers."
+msgstr "ताजी कृषी उत्पादने शोधा, खरेदी विनंत्या पाठवा आणि शेतकऱ्यांशी थेट संपर्क साधा."
+
+msgid "Industry Buyer"
+msgstr "औद्योगिक खरेदीदार"
+
+msgid "Farmer marketplace"
+msgstr "शेतकरी बाजारपेठ"
+
+msgid "Explore produce listings and find farmers by product and location."
+msgstr "कृषी उत्पादनांची यादी पहा आणि उत्पादन व ठिकाणानुसार शेतकरी शोधा."
+
+msgid "Browse produce"
+msgstr "कृषी उत्पादने पहा"
+
+msgid "My orders"
+msgstr "माझ्या ऑर्डर्स"
+
+msgid "Track requests and pay after the farmer accepts."
+msgstr "विनंत्यांचा मागोवा घ्या आणि शेतकऱ्याने स्वीकारल्यानंतर पैसे भरा."
+
+msgid "Track orders"
+msgstr "ऑर्डर्सचा मागोवा घ्या"
+
+msgid "Discuss quantity, delivery and availability with farmers."
+msgstr "शेतकऱ्यांशी प्रमाण, वितरण आणि उपलब्धतेबद्दल चर्चा करा."
+
+msgid "Agricultural supplies"
+msgstr "कृषी साहित्य"
+
+msgid "Explore inputs and equipment listed by suppliers."
+msgstr "पुरवठादारांनी सूचीबद्ध केलेले कृषी साहित्य आणि उपकरणे पहा."
+
+msgid "Browse supplies"
+msgstr "कृषी साहित्य पहा"
+
+msgid "Marketplace"
+msgstr "बाजारपेठ"
+
+msgid "Agri supplies"
+msgstr "कृषी साहित्य"
+
+msgid "Orders"
+msgstr "ऑर्डर्स"
+
+msgid "Alerts"
+msgstr "सूचना"
+
+msgid "My profile"
+msgstr "माझे प्रोफाइल"
+
+msgid "Choose language"
+msgstr "भाषा निवडा"
+
+msgid "Log out"
+msgstr "बाहेर पडा"
+
+msgid "Sign in"
+msgstr "लॉग इन करा"
+
+msgid "Building a stronger agricultural community, one connection at a time."
+msgstr "प्रत्येक नव्या संपर्कातून एक मजबूत कृषी समुदाय घडवूया."
+
+msgid "A better journey from farm to market."
+msgstr "शेतापासून बाजारपेठेपर्यंतचा अधिक चांगला प्रवास."
+
+msgid "Use agricultural inputs responsibly and follow local expert guidance."
+msgstr "कृषी साहित्याचा जबाबदारीने वापर करा आणि स्थानिक तज्ज्ञांच्या मार्गदर्शनाचे पालन करा."

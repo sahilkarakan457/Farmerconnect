@@ -1,0 +1,194 @@
+
+# Gujarati translations for FarmerConnect.
+msgid ""
+msgstr ""
+"Project-Id-Version: FarmerConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 14:29+0530\n"
+"PO-Revision-Date: 2026-11-27 14:30+0530\n"
+"Language: gu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: .\accounts\template\accounts\farmer_profile.html:5
+msgid "Farmer Dashboard"
+msgstr "ખેડૂત ડેશબોર્ડ"
+
+#: .\accounts\template\accounts\farmer_profile.html:12
+msgid "Farmer workspace"
+msgstr "ખેડૂત કાર્યસ્થળ"
+
+#: .\accounts\template\accounts\farmer_profile.html:16
+msgid "Welcome"
+msgstr "સ્વાગત છે"
+
+#: .\accounts\template\accounts\farmer_profile.html:20
+msgid "Bring your harvest to market, manage listings and respond to buyers."
+msgstr "તમારા પાકને બજારમાં લાવો, ઉત્પાદનોનું સંચાલન કરો અને ખરીદદારોને જવાબ આપો."
+
+#: .\accounts\template\accounts\farmer_profile.html:24
+msgid "Farmer"
+msgstr "ખેડૂત"
+
+#: .\accounts\template\accounts\farmer_profile.html:34
+msgid "My produce"
+msgstr "મારા ઉત્પાદનો"
+
+#: .\accounts\template\accounts\farmer_profile.html:37
+msgid "Add products, update prices and manage your available stock."
+msgstr "ઉત્પાદનો ઉમેરો, કિંમતો અપડેટ કરો અને ઉપલબ્ધ જથ્થાનું સંચાલન કરો."
+
+#: .\accounts\template\accounts\farmer_profile.html:41
+msgid "Manage products"
+msgstr "ઉત્પાદનોનું સંચાલન કરો"
+
+#: .\accounts\template\accounts\farmer_profile.html:48
+msgid "Buyer requests"
+msgstr "ખરીદદારોની વિનંતીઓ"
+
+#: .\accounts\template\accounts\farmer_profile.html:51
+msgid "Review incoming purchase requests and accept or reject them."
+msgstr "ખરીદી માટેની વિનંતીઓ તપાસો અને સ્વીકારો અથવા નકારો."
+
+#: .\accounts\template\accounts\farmer_profile.html:55
+msgid "View requests"
+msgstr "વિનંતીઓ જુઓ"
+
+#: .\accounts\template\accounts\farmer_profile.html:62
+#: .\accounts\template\accounts\industry_profile.html:62
+#: .\template\base.html:77
+msgid "Messages"
+msgstr "સંદેશાઓ"
+
+#: .\accounts\template\accounts\farmer_profile.html:65
+msgid "Talk directly with buyers about your orders."
+msgstr "તમારા ઓર્ડર વિશે ખરીદદારો સાથે સીધી વાતચીત કરો."
+
+#: .\accounts\template\accounts\farmer_profile.html:69
+#: .\accounts\template\accounts\industry_profile.html:69
+msgid "Open messages"
+msgstr "સંદેશાઓ ખોલો"
+
+#: .\accounts\template\accounts\farmer_profile.html:76
+msgid "Weather and crop help"
+msgstr "હવામાન અને પાક અંગે મદદ"
+
+#: .\accounts\template\accounts\farmer_profile.html:79
+msgid "Check the forecast and explore general crop-care guidance."
+msgstr "હવામાનની આગાહી તપાસો અને પાકની સંભાળ અંગે માર્ગદર્શન મેળવો."
+
+#: .\accounts\template\accounts\farmer_profile.html:85 .\template\base.html:69
+msgid "Weather"
+msgstr "હવામાન"
+
+#: .\accounts\template\accounts\farmer_profile.html:89 .\template\base.html:65
+msgid "Crop assistant"
+msgstr "પાક સહાયક"
+
+#: .\accounts\template\accounts\industry_profile.html:5
+msgid "Industry Buyer Dashboard"
+msgstr "ઔદ્યોગિક ખરીદદાર ડેશબોર્ડ"
+
+#: .\accounts\template\accounts\industry_profile.html:12
+msgid "Industry buyer workspace"
+msgstr "ઔદ્યોગિક ખરીદદાર કાર્યસ્થળ"
+
+#: .\accounts\template\accounts\industry_profile.html:16
+msgid "Source directly from farmers."
+msgstr "ખેડૂતો પાસેથી સીધી ખરીદી કરો."
+
+#: .\accounts\template\accounts\industry_profile.html:20
+msgid ""
+"Discover fresh produce, send purchase requests and coordinate directly with "
+"growers."
+msgstr ""
+"તાજા કૃષિ ઉત્પાદનો શોધો, ખરીદીની વિનંતીઓ મોકલો અને ખેડૂતો સાથે સીધો સંપર્ક કરો."
+
+#: .\accounts\template\accounts\industry_profile.html:24
+msgid "Industry Buyer"
+msgstr "ઔદ્યોગિક ખરીદદાર"
+
+#: .\accounts\template\accounts\industry_profile.html:34
+msgid "Farmer marketplace"
+msgstr "ખેડૂત બજાર"
+
+#: .\accounts\template\accounts\industry_profile.html:37
+msgid "Explore produce listings and find farmers by product and location."
+msgstr "ઉત્પાદનોની યાદી જુઓ અને ઉત્પાદન તથા સ્થાનના આધારે ખેડૂતો શોધો."
+
+#: .\accounts\template\accounts\industry_profile.html:41
+msgid "Browse produce"
+msgstr "ઉત્પાદનો જુઓ"
+
+#: .\accounts\template\accounts\industry_profile.html:48
+msgid "My orders"
+msgstr "મારા ઓર્ડર"
+
+#: .\accounts\template\accounts\industry_profile.html:51
+msgid "Track requests and pay after the farmer accepts."
+msgstr "વિનંતીઓની સ્થિતિ તપાસો અને ખેડૂત સ્વીકારે પછી ચુકવણી કરો."
+
+#: .\accounts\template\accounts\industry_profile.html:55
+msgid "Track orders"
+msgstr "ઓર્ડરની સ્થિતિ તપાસો"
+
+#: .\accounts\template\accounts\industry_profile.html:65
+msgid "Discuss quantity, delivery and availability with farmers."
+msgstr "ખેડૂતો સાથે જથ્થા, ડિલિવરી અને ઉપલબ્ધતા વિશે ચર્ચા કરો."
+
+#: .\accounts\template\accounts\industry_profile.html:76
+msgid "Agricultural supplies"
+msgstr "કૃષિ સામગ્રી"
+
+#: .\accounts\template\accounts\industry_profile.html:79
+msgid "Explore inputs and equipment listed by suppliers."
+msgstr "સપ્લાયરો દ્વારા સૂચિબદ્ધ કૃષિ સામગ્રી અને સાધનો જુઓ."
+
+#: .\accounts\template\accounts\industry_profile.html:83
+msgid "Browse supplies"
+msgstr "કૃષિ સામગ્રી જુઓ"
+
+#: .\template\base.html:57
+msgid "Marketplace"
+msgstr "બજાર"
+
+#: .\template\base.html:61
+msgid "Agri supplies"
+msgstr "કૃષિ સામગ્રી"
+
+#: .\template\base.html:73
+msgid "Orders"
+msgstr "ઓર્ડર"
+
+#: .\template\base.html:81
+msgid "Alerts"
+msgstr "સૂચનાઓ"
+
+#: .\template\base.html:86
+msgid "My profile"
+msgstr "મારી પ્રોફાઇલ"
+
+#: .\template\base.html:103
+msgid "Choose language"
+msgstr "ભાષા પસંદ કરો"
+
+#: .\template\base.html:168
+msgid "Log out"
+msgstr "લૉગ આઉટ"
+
+#: .\template\base.html:176
+msgid "Sign in"
+msgstr "સાઇન ઇન"
+
+#: .\template\base.html:220
+msgid "Building a stronger agricultural community, one connection at a time."
+msgstr "દરેક જોડાણ સાથે એક મજબૂત કૃષિ સમુદાયનું નિર્માણ કરીએ."
+
+#: .\template\base.html:227
+msgid "A better journey from farm to market."
+msgstr "ખેતરથી બજાર સુધીની વધુ સારી સફર."
+
+#: .\template\base.html:232
+msgid "Use agricultural inputs responsibly and follow local expert guidance."
+msgstr "કૃષિ સામગ્રીનો જવાબદારીપૂર્વક ઉપયોગ કરો અને સ્થાનિક નિષ્ણાતોની સલાહ અનુસરો."

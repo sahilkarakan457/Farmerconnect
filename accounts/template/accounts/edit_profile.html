@@ -1,0 +1,184 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | FarmerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+
+<div class="edit-page">
+
+    <nav class="topbar">
+        <a href="/" class="logo">🌱 FarmerConnect</a>
+        <a href="{% url 'profile' %}" class="back-link">← Back to Profile</a>
+    </nav>
+
+    <main class="edit-card">
+
+        <h1>Edit Profile</h1>
+        <p class="edit-subtitle">Update your information and let the community know more about you.</p>
+
+        {% if form.errors %}
+            <div class="form-errors">
+                Please check the highlighted fields and try again.
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="edit-photo-section">
+                <div class="edit-photo" id="photoPreview">
+                    {% if profile.profile_picture %}
+                        <img src="{{ profile.profile_picture.url }}" alt="Profile photo">
+                    {% else %}
+                        👤
+                    {% endif %}
+                </div>
+
+                <div>
+                    <h3>Profile Photo</h3>
+                    <label class="photo-button" for="id_profile_picture">
+                        Change Photo
+                    </label>
+                    {{ form.profile_picture }}
+                </div>
+            </div>
+
+            <div class="edit-section">
+                <h2>Personal Information</h2>
+
+                <div class="edit-grid">
+                    <div class="edit-field">
+                        <label>Username</label>
+                        <input type="text" value="{{ profile.user.username }}" disabled>
+                        <small>Username cannot be changed here.</small>
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Full Name</label>
+                        {{ form.first_name }}
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Last Name</label>
+                        {{ form.last_name }}
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Email</label>
+                        {{ form.email }}
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Phone Number</label>
+                        {{ form.phone }}
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Location</label>
+                        {{ form.location }}
+                    </div>
+
+                    <div class="edit-field full">
+                        <label>Bio / About Me</label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="edit-field full">
+                        <label>Full Address</label>
+                        {{ form.address }}
+                    </div>
+                </div>
+            </div>
+
+            {% if profile.role == 'farmer' %}
+                <div class="edit-section">
+                    <h2>🌾 Farmer Information</h2>
+                    <div class="edit-grid">
+                        <div class="edit-field">
+                            <label>Farm Name</label>
+                            {{ form.farm_name }}
+                        </div>
+                        <div class="edit-field full">
+                            <label>Crops Grown</label>
+                            {{ form.crops_grown }}
+                        </div>
+                    </div>
+                </div>
+
+            {% elif profile.role == 'industry' %}
+                <div class="edit-section">
+                    <h2>🏭 Industry Information</h2>
+                    <div class="edit-grid">
+                        <div class="edit-field">
+                            <label>Company Name</label>
+                            {{ form.organization_name }}
+                        </div>
+                        <div class="edit-field">
+                            <label>Industry Type</label>
+                            {{ form.industry_type }}
+                        </div>
+                        <div class="edit-field full">
+                            <label>Purchasing Requirements</label>
+                            {{ form.purchasing_requirements }}
+                        </div>
+                    </div>
+                </div>
+
+            {% elif profile.role == 'supplier' %}
+                <div class="edit-section">
+                    <h2>🚜 Supplier Information</h2>
+                    <div class="edit-grid">
+                        <div class="edit-field">
+                            <label>Business Name</label>
+                            {{ form.organization_name }}
+                        </div>
+                        <div class="edit-field">
+                            <label>Supplier Category</label>
+                            {{ form.supplier_category }}
+                        </div>
+                        <div class="edit-field full">
+                            <label>Products Supplied</label>
+                            {{ form.products_supplied }}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="edit-actions">
+                <a href="{% url 'profile' %}" class="cancel-button">Cancel</a>
+                <button type="submit" class="save-button">Save Changes ✓</button>
+            </div>
+
+        </form>
+    </main>
+</div>
+
+<script>
+const photoInput = document.getElementById("id_profile_picture");
+const photoPreview = document.getElementById("photoPreview");
+
+photoInput.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            photoPreview.innerHTML =
+                `<img src="${event.target.result}" alt="New profile photo">`;
+        };
+
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>

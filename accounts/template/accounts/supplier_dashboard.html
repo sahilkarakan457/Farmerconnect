@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="dashboard-welcome">
+        <h1>Welcome, {{ request.user.username }}!</h1>
+        <p>
+            Manage your agricultural supplies and connect
+            with farmers and industry owners.
+        </p>
+    </div>
+
+    <h2 class="dashboard-section-title">
+        Supplier Dashboard
+    </h2>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="card-icon">📦</div>
+            <h3>Add New Supply</h3>
+            <p>List seeds, fertilizers, equipment and other products.</p>
+            <a href="{% url 'add_supply' %}">Add Supply</a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">🛒</div>
+            <h3>My Supplies</h3>
+            <p>Manage your listed agricultural products.</p>
+            <a href="{% url 'my_supplies' %}">View Supplies</a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">🌾</div>
+            <h3>Farmer Marketplace</h3>
+            <p>Explore products listed by farmers.</p>
+            <a href="{% url 'product_list' %}">Explore Marketplace</a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">👤</div>
+            <h3>Edit Profile</h3>
+            <p>Update your business and contact information.</p>
+            <a href="{% url 'edit_profile' %}">Edit Profile</a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">💬</div>
+            <h3>Messages</h3>
+            <p>Communicate with other FarmerConnect members.</p>
+            <a href="{% url 'chat_inbox' %}">Open Messages</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
